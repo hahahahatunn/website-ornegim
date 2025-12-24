@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAFEİNİST - Giriş / Kayıt</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Kafeinist Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="anasayfa.html">Anasayfa</a></li>
+                <li><a href="menu.html">Menü</a></li>
+                <li><a href="hakkimizda.html">Hakkimizda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="giris_kayit.html" class="nav-link">Giriş / Kayıt</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i> 
+            <span id="cart-count" class="cart-count">0</span>
+        </div>
+    </header>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">×</span>
+            <h3>Sepetiniz</h3>
+            <ul id="cart-items">
+                </ul>
+            <div class="cart-summary">
+                <p>Toplam: <span id="cart-total">0.00</span> TL</p>
+                <button class="checkout-btn">Siparişi Tamamla</button>
+            </div>
+        </div>
+    </div>
+    
+    <section id="giris-kayit" class="content-section active">
+        <h2>Üye Girişi / Kayıt Ol</h2>
+        <div class="form-grid">
+            <div class="form-container">
+                <h3>Giriş Yap</h3>
+                <form action="#" method="POST">
+                    <input type="email" name="email_giris" placeholder="E-posta" required>
+                    <input type="password" name="sifre_giris" placeholder="Şifre" required>
+                    <button type="submit">Giriş Yap</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h3>Yeni Üyelik</h3>
+                <form action="#" method="POST">
+                    <input type="text" name="ad_kayit" placeholder="Adınız" required>
+                    <input type="email" name="email_kayit" placeholder="E-posta" required>
+                    <input type="password" name="sifre_kayit" placeholder="Şifre Oluştur" required>
+                    <button type="submit">Kayıt Ol</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 KAFEİNİST | Tüm Hakları Saklıdır.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAFEİNİST - Menü</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Kafeinist Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="anasayfa.html">Anasayfa</a></li>
+                <li><a href="menu.html">Menü</a></li>
+                <li><a href="hakkimizda.html">Hakkimizda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="giris_kayit.html" class="nav-link">Giriş / Kayıt</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i> 
+            <span id="cart-count" class="cart-count">0</span>
+        </div>
+    </header>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">×</span>
+            <h3>Sepetiniz</h3>
+            <ul id="cart-items">
+                </ul>
+            <div class="cart-summary">
+                <p>Toplam: <span id="cart-total">0.00</span> TL</p>
+                <button class="checkout-btn">Siparişi Tamamla</button>
+            </div>
+        </div>
+    </div>
+    
+    <section id="menu-tum" class="content-section menu-page active">
+        
+        <div id="soguk-kahveler" class="menu-section">
+            <h2>Soğuk Kahveler</h2>
+            <div class="menu-container">
+                <div class="menu-item" data-name="Iced Latte" data-price="150"> <img src="iced-latte.jpg" alt="Iced Latte"> <h3>Iced Latte</h3> <p class="fiyat">150 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Iced Americano" data-price="150"> <img src="iced-americano.jpg" alt="Iced Americano"> <h3>Iced Americano</h3> <p class="fiyat">150 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Iced Mocha" data-price="150"> <img src="iced-mocha.jpg" alt="Iced Mocha"> <h3>Iced Mocha</h3> <p class="fiyat">150 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Iced Caramel Latte" data-price="150"> <img src="Iced-Caramel-Latte-Recipe-10.jpg" alt="Iced Caramel Latte"> <h3>Iced Caramel Latte</h3> <p class="fiyat">150 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Iced White Mocha" data-price="150"> <img src="white moca.jpeg" alt="Iced White Mocha"> <h3>Iced White Mocha</h3> <p class="fiyat">150 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Iced Espresso" data-price="150"> <img src="pouring-espresso-over-ice-cubes_1024x1024.webp" alt="Iced Espresso"> <h3>Iced Espresso</h3> <p class="fiyat">150 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+            </div>
+        </div>
+
+        <div id="sicak-kahveler" class="menu-section">
+            <h2>Sıcak Kahveler</h2>
+            <div class="menu-container">
+                <div class="menu-item" data-name="Latte" data-price="175"> <img src="latte.jpg" alt="Latte"> <h3>Latte</h3> <p class="fiyat">175 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Mocha" data-price="175"> <img src="mocha.jpg" alt="Mocha"> <h3>Mocha</h3> <p class="fiyat">175 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Macchiato" data-price="175"> <img src="macchiato.jpg" alt="Macchiato"> <h3>Macchiato</h3> <p class="fiyat">175 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Espresso" data-price="175"> <img src="espresso.jpeg" alt="Espresso"> <h3>Espresso</h3> <p class="fiyat">175 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Caramel Latte" data-price="175"> <img src="hot-caramel-latte-snooze.jpg" alt="Caramel Latte"> <h3> Caramel Latte</h3> <p class="fiyat">175 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+            </div>
+        </div>
+
+        <div id="barista-tavsiyesi" class="menu-section">
+            <h2>Baristamızın Tavsiyesi</h2>
+            <div class="menu-container">
+                <div class="menu-item" data-name="Affogato" data-price="200"> <img src="affogato.jpg" alt="Affogato"> <h3>Affogato</h3> <p class="fiyat">200 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Pumpkin Spice Latte" data-price="200"> <img src="pumpkin-spice-latte.jpg" alt="Pumpkin Spice Latte"> <h3>Pumpkin Spice Latte</h3> <p class="fiyat">200 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+                <div class="menu-item" data-name="Frappucino" data-price="200"> <img src="frappuccino.jpeg" alt="Frappucino"> <h3>Frappucino</h3> <p class="fiyat">200 TL</p> <button class="add-to-cart-btn" onclick="addToCart(this)">Sepete Ekle</button> </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2025 KAFEİNİST | Tüm Hakları Saklıdır.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

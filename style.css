@@ -1,0 +1,484 @@
+/* GENEL SIFIRLAMA VE TEMEL STİLLER */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* RENK DEĞİŞKENLERİ */
+:root {
+    --color-primary: #3e2723; /* Koyu Kahve */
+    --color-secondary: #6d4c41; /* Orta Kahve */
+    --color-accent: #ffcc80; /* Açık Vurgu (Sarımsı) */
+    --color-text: #fff; /* Beyaz Yazı */
+    --color-dark-text: #3e2723;
+    --color-input-bg: #ffffff;
+    --color-placeholder: #795548;
+}
+
+/* 🟢 KRİTİK KURAL: KAYDIRMAYI KİLİTLEYEN KURAL (İSTEK ÜZERİNE KORUNDU) 🟢 */
+html, body {
+    height: 100%; 
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    /* DİREKTif: Yatay ve Dikey kaydırmayı engeller */
+    overflow: hidden !important; 
+    font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+h1,h2,h3 {
+    font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif;
+}
+
+/* FOOTER ÇAKIŞMASINI ÖNLEME */
+body {
+    /* Footer yüksekliğine göre alttan boşluk */
+    padding-bottom: 75px; 
+}
+
+/* 🟢 SAYFA İÇERİK BÖLÜMÜ KONUMLANDIRMASI 🟢 */
+.content-section {
+    position: absolute;
+    top: 80px; /* Header yüksekliğinden sonra başla */
+    left: 0;
+    /* Header (80px) hariç, ekranın kalanını kapla */
+    height: calc(100vh - 80px); 
+    width: 100%;
+    
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* İçeriği dikeyde ortalar */
+    
+    padding: 40px 5%;
+    
+    /* Uzun içerikli sayfalar (Menu gibi) için kendi içinde kaydırmaya izin ver */
+    overflow-y: auto; 
+    z-index: 100;
+}
+
+/* Section Başlık Stili */
+h2 {
+    text-align: center;
+    padding-bottom: 40px;
+    font-size: 2.8em;
+    color: var(--color-accent);
+}
+
+/* HEADER VE NAVİGASYON STİLLERİ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    height: 80px;
+    background: var(--color-primary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+header .logo img {
+    height: 60px;
+}
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+header nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 5px;
+}
+header nav a:hover {
+    color: var(--color-accent);
+    background-color: var(--color-secondary); 
+}
+header nav .nav-link {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+header nav .nav-link:hover {
+    background-color: #ffeb3b; 
+    color: var(--color-primary);
+}
+
+
+/* HERO SECTION STİLLERİ (anasayfa.php) */
+.hero {
+    background: url('b.jpg') no-repeat center center/cover;
+    text-align: center;
+    color: var(--color-text);
+    position: relative;
+    z-index: 1;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+.hero-content h1 {
+    font-size: 4.5em;
+    margin-bottom: 15px;
+    color: var(--color-accent);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+.hero-content p {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+.hero-button {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+.hero-button:hover {
+    background: #ffeb3b;
+    transform: translateY(-3px);
+}
+
+/* MENÜ SAYFASI ÖZEL AYARLARI (menu.php) */
+/* Menü sayfası uzun olabileceği için yukarıdan başlatılır */
+.menu-page {
+    justify-content: flex-start;
+    padding-top: 60px; 
+    padding-bottom: 60px;
+}
+.menu-section {
+    width: 100%; /* İçeriğin tam genişlikte olmasını sağlar */
+    margin-bottom: 40px;
+}
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.menu-item {
+    background: var(--color-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+.menu-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+.menu-item h3 {
+    padding-top: 15px;
+    color: var(--color-accent);
+}
+.menu-item p.fiyat {
+    font-size: 1.2em;
+    color: var(--color-accent);
+    margin: 5px 0 10px 0;
+    font-weight: bold;
+}
+.add-to-cart-btn {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border: none;
+    padding: 8px 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.add-to-cart-btn:hover {
+    background: #ffeb3b;
+}
+
+/* HAKKIMIZDA BÖLÜMÜ STİLLERİ (hakkimizda.php) */
+#hakkimizda {
+    background-color: var(--color-secondary);
+}
+.hakkimizda-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+.hakkimizda-content p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    color: #f5f5f5;
+}
+
+/* GİRİŞ VE KAYIT BÖLÜMÜ STİLLERİ (giris_kayit.php) */
+#giris-kayit {
+    background-color: var(--color-primary);
+}
+.form-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    background: var(--color-secondary);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+.form-container h3 {
+    color: var(--color-accent);
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+#giris-kayit form input,
+.iletisim-form input,
+.iletisim-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    background: var(--color-input-bg);
+    color: var(--color-dark-text);
+    font-size: 1em;
+}
+#giris-kayit form button {
+    width: 100%;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+#giris-kayit form button:hover {
+    background: #ffeb3b;
+}
+
+/* İLETİŞİM BÖLÜMÜ STİLLERİ (iletisim.php) */
+#iletisim {
+    background-color: var(--color-secondary);
+}
+.iletisim-form {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+.iletisim-form textarea {
+    resize: vertical;
+}
+.iletisim-form button[type="submit"] {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.iletisim-form button[type="submit"]:hover {
+    background: #ffeb3b;
+}
+.map-embed iframe {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.map-info p.address {
+    padding-top: 15px;
+    font-size: 1.1em;
+    color: var(--color-accent);
+    text-align: center;
+}
+
+/* FOOTER STİLLERİ */
+footer {
+    background: var(--color-primary);
+    text-align: center;
+    padding: 25px;
+    color: var(--color-text);
+    border-top: 1px solid var(--color-secondary);
+    
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* SEPET STİLLERİ */
+.cart-icon {
+    position: relative;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: var(--color-accent);
+    margin-left: 20px;
+    transition: transform 0.2s;
+}
+.cart-icon:hover {
+    transform: scale(1.1);
+}
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: red;
+    color: white;
+    font-size: 0.5em;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+.cart-modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000; 
+    right: 0;
+    top: 0;
+    width: 350px; 
+    height: 100%;
+    background-color: var(--color-secondary);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.8);
+    overflow-y: auto; 
+    color: var(--color-text);
+}
+.cart-content {
+    padding: 20px;
+}
+.cart-content h3 {
+    text-align: center;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-btn:hover {
+    color: var(--color-text);
+}
+#cart-items {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--color-secondary);
+    margin-bottom: 20px;
+}
+#cart-items li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--color-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.remove-item-btn {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 3px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background 0.2s;
+}
+.remove-item-btn:hover {
+    background: #ff1744;
+}
+.cart-summary {
+    border-top: 2px solid var(--color-accent);
+    padding-top: 15px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: right;
+}
+.checkout-btn {
+    width: 100%;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+/* PLACEHOLDER STİLLERİ */
+.iletisim-form ::placeholder, #giris-kayit ::placeholder { color: var(--color-placeholder); opacity: 1; }
+.iletisim-form :-moz-placeholder, #giris-kayit :-moz-placeholder { color: var(--color-placeholder); opacity: 1; }
+.iletisim-form :-ms-input-placeholder, #giris-kayit :-ms-input-placeholder { color: var(--color-placeholder); }
+.iletisim-form ::-webkit-input-placeholder, #giris-kayit ::-webkit-input-placeholder { color: var(--color-placeholder); }
+
+
+/* MEDYA SORGULARI */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 5%;
+    }
+    header nav ul {
+        margin-top: 10px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero-content h1 {
+        font-size: 3em;
+    }
+    .hero-content p {
+        font-size: 1.2em;
+    }
+    .form-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .form-container {
+        max-width: 90%;
+    }
+    
+    /* Küçük ekranlarda header yüksekliğine göre section başlangıcını ayarlar */
+    .content-section {
+        top: 130px;
+        height: calc(100vh - 130px);
+    }
+}
